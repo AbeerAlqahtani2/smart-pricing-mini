@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Pricing Tool</title>
+  <style>
+    body {font-family: 'Tahoma', sans-serif; background-color: #f8fafc; text-align: center; padding: 40px;}
+    h1 {color: #58a6a6; font-size: 26px;}
+    input {padding: 10px; width: 200px; border: 1px solid #ccc; border-radius: 6px;}
+    button {padding: 10px 20px; margin-top: 10px; background-color: #58a6a6; color: white; border: none; border-radius: 6px; cursor: pointer;}
+    table {margin: 30px auto; border-collapse: collapse; width: 300px;}
+    td {border: 1px solid #ccc; padding: 8px;}
+    th {background-color: #58a6a6; color: white; padding: 8px;}
+  </style>
+</head>
+<body>
+
+  <h1>🧮 أداة التسعير الذكي</h1>
+  <p>أدخل تكلفة المنتج فقط، وسيحسب النظام السعر المناسب للبيع.</p>
+
+  <input type="number" id="cost" placeholder="أدخل تكلفة المنتج (ريال)">
+  <button onclick="calculate()">احسب السعر المناسب</button>
+
+  <table id="result" style="display:none;">
+    <tr><th>البند</th><th>القيمة (ريال)</th></tr>
+    <tr><td>تكلفة المنتج</td><td id="c"></td></tr>
+    <tr><td>هامش الربح (30%)</td><td id="p"></td></tr>
+    <tr><td>ضريبة القيمة المضافة (15%)</td><td id="v"></td></tr>
+    <tr><td><b>السعر المقترح للبيع</b></td><td id="t"></td></tr>
+  </table>
+
+  <script>
+    function calculate() {
+      const cost = parseFloat(document.getElementById('cost').value);
+      if (isNaN(cost) || cost <= 0) return alert('من فضلك أدخل تكلفة صحيحة');
+      const profit = cost * 0.30;
+      const vat = (cost + profit) * 0.15;
+      const total = cost + profit + vat;
+      document.getElementById('c').textContent = cost.toFixed(2);
+      document.getElementById('p').textContent = profit.toFixed(2);
+      document.getElementById('v').textContent = vat.toFixed(2);
+      document.getElementById('t').textContent = total.toFixed(2);
+      document.getElementById('result').style
